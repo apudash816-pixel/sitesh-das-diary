@@ -45,3 +45,17 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Hide injected Netlify badges or floating branding widgets so they never overlap bottom navigation */
+iframe[src*="netlify" i],
+a[href*="netlify.com" i],
+[class*="netlify" i],
+[id*="netlify" i],
+[data-netlify-badge] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
