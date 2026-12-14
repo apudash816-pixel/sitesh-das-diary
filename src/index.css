@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Noto Serif Bengali", "SolaimanLipi", "Kalpurush", "Shonar Bangla", Georgia, serif;
+  --font-sans: "Hind Siliguri", "Noto Sans Bengali", "Vrinda", system-ui, -apple-system, sans-serif;
+  --color-forest: #113A22;
+  --color-forest-hover: #0B2918;
+  --color-forest-soft: #EBF1EC;
+  --color-crimson: #A81B18;
+  --color-crimson-hover: #8C1512;
+  --color-parchment: #FAF6EE;
+  --color-parchment-card: #FFFFFF;
+  --color-night: #0D1511;
+  --color-night-card: #14201A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, .font-bengali-serif {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+.lyrics-body {
+  font-family: var(--font-serif);
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

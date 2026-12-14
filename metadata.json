@@ -1,0 +1,8 @@
+{
+  "name": "সিতেশ দাশ ডায়েরি",
+  "description": "গীতিকার সিতেশ দাশ-এর বাংলা গানের অফলাইন গীতিকথা সংকলন — আধুনিক, রোমান্টিক, বিরহ, ভক্তিমূলক, লোকগীতি ও দেশাত্মবোধক গানের ডায়েরি।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

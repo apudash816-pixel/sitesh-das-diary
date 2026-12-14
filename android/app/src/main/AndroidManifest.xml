@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Intentionally NO INTERNET permission: 100% offline Bengali song lyrics diary -->
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/sitesh_das_portrait"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/sitesh_das_portrait"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.SiteshDasDiary">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.SiteshDasDiary">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
