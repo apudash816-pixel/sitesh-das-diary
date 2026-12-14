@@ -154,7 +154,7 @@ export function HomeScreen({
                 key={category.id}
                 type="button"
                 onClick={() => onSelectCategory(category.id)}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#113A22]/12 bg-white text-left transition-all duration-150 hover:border-[#113A22]/35 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#113A22] dark:border-white/10 dark:bg-[#14201A] dark:hover:border-[#2F7D4F]/60 dark:focus-visible:outline-[#52B778]"
+                className="group cursor-pointer flex flex-col overflow-hidden rounded-2xl border border-[#113A22]/12 bg-white text-left transition-all duration-150 hover:border-[#1B4332]/40 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332] dark:border-white/10 dark:bg-[#14201A] dark:hover:border-[#2F7D4F]/60 dark:focus-visible:outline-[#52B778]"
               >
                 <CategoryArtwork
                   categoryId={category.id}
@@ -171,7 +171,7 @@ export function HomeScreen({
                       </span>
                     </div>
 
-                    <h3 className="mt-2 font-bengali-serif text-lg sm:text-xl font-bold leading-snug text-[#142219] group-hover:text-[#113A22] dark:text-[#EDE8DC] dark:group-hover:text-[#A3D9B5] transition-colors">
+                    <h3 className="mt-2 font-bengali-serif text-lg sm:text-xl font-bold leading-snug text-[#142219] group-hover:text-[#1B4332] dark:text-[#EDE8DC] dark:group-hover:text-[#A3D9B5] transition-colors">
                       {category.nameBn}
                     </h3>
 
@@ -180,9 +180,12 @@ export function HomeScreen({
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3.5 border-t border-[#113A22]/8 dark:border-white/8 flex items-center justify-between text-xs sm:text-sm font-medium text-[#113A22] dark:text-[#A3D9B5]">
+                  <div className="mt-4 flex min-h-[44px] w-full items-center justify-between rounded-xl bg-[#1B4332] px-4 py-2.5 text-sm font-semibold text-[#FAF6EE] shadow-sm transition-all duration-200 group-hover:bg-[#113A22] group-hover:shadow group-active:scale-[0.98] dark:bg-[#2F7D4F] dark:text-white dark:group-hover:bg-[#256740]">
                     <span>গানের তালিকা দেখুন</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1.5"
+                      strokeWidth={2.2}
+                    />
                   </div>
                 </div>
               </button>
