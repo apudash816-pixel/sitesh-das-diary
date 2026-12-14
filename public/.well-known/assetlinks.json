@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.sitesh_das_diary.twa",
+      "sha256_cert_fingerprints": [
+        "31:6B:92:7D:0D:EE:AC:C1:E4:AF:64:B3:67:9B:4D:36:C5:57:16:F6:51:CC:04:F6:B8:B6:70:F4:FC:E0:12:A8"
+      ]
+    }
+  }
+]
