@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
@@ -14,23 +15,26 @@ const CATEGORY_ARTWORK_URLS = [
   '/src/assets/images/cat_regional_sylhet_1797228376469.jpg',
 ];
 
+function getFileRevision(publicUrl: string): string {
+  const filePath = path.resolve(__dirname, publicUrl.replace(/^\//, ''));
+  if (!fs.existsSync(filePath)) return 'v1';
+  const hash = crypto.createHash('md5').update(fs.readFileSync(filePath)).digest('hex');
+  return hash.slice(0, 12);
+}
+
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
       VitePWA({
+        strategies: 'generateSW',
         registerType: 'autoUpdate',
+        injectRegister: 'auto',
         filename: 'service-worker.js',
         manifestFilename: 'manifest.json',
-        includeAssets: [
-          'favicon.ico',
-          'apple-touch-icon.png',
-          'pwa-192x192.png',
-          'pwa-512x512.png',
-          'pwa-maskable-512x512.png',
-          'assets/aistudio/Sitesh_Das_official_4c248785.png',
-        ],
+        includeAssets: [],
+        includeManifestIcons: false,
         manifest: {
           id: '/',
           name: 'সিতেশ দাশ ডায়েরি',
@@ -67,15 +71,19 @@ export default defineConfig(() => {
         },
         workbox: {
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
           globIgnores: [
             '**/assets/aistudio/sitesh_das_all_song_*',
             '**/assets/aistudio/Screenshot_*',
+            '**/assets/aistudio/file_*',
+            '**/manifest.json',
           ],
           additionalManifestEntries: CATEGORY_ARTWORK_URLS.map((url) => ({
             url,
-            revision: 'v1',
+            revision: getFileRevision(url),
           })),
+          navigateFallback: 'index.html',
+          navigateFallbackDenylist: [/^\/api\//],
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,
