@@ -2,8 +2,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-serif: "Noto Serif Bengali", "SolaimanLipi", "Kalpurush", "Shonar Bangla", Georgia, serif;
-  --font-sans: "Hind Siliguri", "Noto Sans Bengali", "Vrinda", system-ui, -apple-system, sans-serif;
+  --font-serif: "Tiro Bangla", "Noto Serif Bengali", "SolaimanLipi", "Kalpurush", "Shonar Bangla", Georgia, serif;
+  --font-sans: "Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", "Vrinda", system-ui, -apple-system, sans-serif;
   --color-forest: #113A22;
   --color-forest-hover: #0B2918;
   --color-forest-soft: #EBF1EC;
@@ -19,6 +19,14 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.65;
   }
 
   .dark body {
@@ -28,13 +36,15 @@
   h1, h2, h3, .font-bengali-serif {
     font-family: var(--font-serif);
     text-wrap: balance;
+    letter-spacing: 0.005em;
   }
 }
 
 .lyrics-body {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   white-space: pre-line;
   word-break: keep-all;
+  letter-spacing: 0.008em;
 }
 
 @media (prefers-reduced-motion: reduce) {

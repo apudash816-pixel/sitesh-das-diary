@@ -227,8 +227,8 @@ export function SettingsScreen({
             নমুনা বাংলা প্রিভিউ
           </p>
           <p
-            className="mt-2 font-bengali-serif text-[#142219] dark:text-[#EDE8DC]"
-            style={{ fontSize: `${fontSize}px`, lineHeight: 1.85 }}
+            className="mt-2 lyrics-body font-medium text-[#142219] dark:text-[#EDE8DC]"
+            style={{ fontSize: `${fontSize}px`, lineHeight: 1.8 }}
           >
             সিতেশ দাশ ডায়েরি — বাংলা গীতিকবিতার অফলাইন সংকলন।
           </p>
@@ -266,9 +266,11 @@ export function SettingsScreen({
               {lyricist.nameBn}
             </h3>
             {lyricist.lifespanBn && (
-              <p className="text-sm font-medium text-[#A81B18] dark:text-[#F07D79] tabular-nums">
-                ({lyricist.lifespanBn})
-              </p>
+              <div className="flex justify-center sm:justify-start">
+                <p className="inline-flex items-center rounded-full border border-[#1B4332]/20 bg-[#FAF6EE] px-4 py-1 text-[15px] sm:text-base font-semibold tracking-wide text-[#1B4332] shadow-xs dark:border-[#8CE0AA]/25 dark:bg-[#1A2B22] dark:text-[#D3EFE0] tabular-nums">
+                  {lyricist.lifespanBn}
+                </p>
+              </div>
             )}
             <p className="text-sm text-[#54675B] dark:text-[#9BB0A3]">
               {lyricist.titleBn}

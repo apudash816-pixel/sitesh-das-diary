@@ -75,9 +75,11 @@ export function HomeScreen({
                 {lyricist.nameBn}
               </h1>
               {lyricist.lifespanBn && (
-                <p className="mt-1.5 text-sm sm:text-base font-medium text-[#526559] dark:text-[#9CB0A3] tabular-nums">
-                  ({lyricist.lifespanBn})
-                </p>
+                <div className="mt-2.5 flex justify-center lg:justify-start">
+                  <p className="inline-flex items-center rounded-full border border-[#1B4332]/20 bg-[#FAF6EE] px-4 py-1 text-[15px] sm:text-base font-semibold tracking-wide text-[#1B4332] shadow-xs dark:border-[#8CE0AA]/25 dark:bg-[#1A2B22] dark:text-[#D3EFE0] tabular-nums">
+                    {lyricist.lifespanBn}
+                  </p>
+                </div>
               )}
             </div>
 
