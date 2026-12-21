@@ -113,12 +113,7 @@ fun LyricsScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "ফিরে যান"
-                        )
-                    }
+                    DiaryBackButton(onClick = onBack)
                 },
                 actions = {
                     if (song != null) {

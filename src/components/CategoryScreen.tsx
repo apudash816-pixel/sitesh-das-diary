@@ -1,8 +1,9 @@
-import { ArrowLeft, BookOpen } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import type { CategoryId, Song, SongCategory } from '../types/diary';
 import { toBengaliDigits } from '../hooks/useDiaryStore';
 import { SongCard } from './SongCard';
 import { CategoryArtwork } from './CategoryArtwork';
+import { BackButton } from './BackButton';
 
 interface CategoryScreenProps {
   category: SongCategory | null;
@@ -35,14 +36,9 @@ export function CategoryScreen({
         <p className="mt-2 text-sm text-[#54675B] dark:text-[#9BB0A3]">
           অনুগ্রহ করে মূল পাতায় ফিরে গিয়ে একটি বৈধ গানের বিভাগ নির্বাচন করুন।
         </p>
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#113A22] px-5 py-2.5 text-sm font-medium text-[#FAF6EE] hover:bg-[#0B2918] dark:bg-[#2F7D4F] dark:hover:bg-[#256740]"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>হোম পাতায় ফিরুন</span>
-        </button>
+        <div className="mt-6 flex justify-center">
+          <BackButton onClick={onBackHome} label="হোম পাতায় ফিরুন" />
+        </div>
       </div>
     );
   }
@@ -51,14 +47,9 @@ export function CategoryScreen({
     <div className="space-y-6 sm:space-y-8">
       {/* Header & Back link */}
       <div className="space-y-4">
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#46594D] hover:text-[#113A22] dark:text-[#9EB3A6] dark:hover:text-[#EDE8DC] transition-colors"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>সকল বিভাগ</span>
-        </button>
+        <div>
+          <BackButton onClick={onBackHome} label="সকল বিভাগ" />
+        </div>
 
         <div className="rounded-3xl border border-[#113A22]/12 bg-white p-5 sm:p-7 dark:border-white/10 dark:bg-[#14201A]">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center">
@@ -88,7 +79,7 @@ export function CategoryScreen({
           <div
             role="tablist"
             aria-label="গানের বিভাগ পরিবর্তন করুন"
-            className="mt-6 flex items-center gap-1.5 overflow-x-auto pb-1"
+            className="mt-6 flex items-center gap-1.5 scroll-touch pb-1"
           >
             {allCategories.map((cat) => {
               const active = cat.id === category.id;
@@ -99,7 +90,7 @@ export function CategoryScreen({
                   aria-selected={active}
                   type="button"
                   onClick={() => onSelectCategory(cat.id)}
-                  className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-[#113A22] text-[#FAF6EE] dark:bg-[#2F7D4F] dark:text-white'
                       : 'bg-[#FAF6EE] text-[#3F5146] hover:bg-[#EBF1EC] dark:bg-[#1C2D24] dark:text-[#B5C6BC] dark:hover:bg-[#23382D]'

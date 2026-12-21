@@ -59,12 +59,7 @@ fun SettingsScreen(
             TopAppBar(
                 title = { Text(text = "সেটিংস ও পরিচিতি") },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "ফিরে যান"
-                        )
-                    }
+                    DiaryBackButton(onClick = onBack)
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background

@@ -1,7 +1,8 @@
-import { Heart, ArrowLeft, BookOpen } from 'lucide-react';
+import { Heart, BookOpen } from 'lucide-react';
 import type { CategoryId, Song, SongCategory } from '../types/diary';
 import { toBengaliDigits } from '../hooks/useDiaryStore';
 import { SongCard } from './SongCard';
+import { BackButton } from './BackButton';
 
 interface FavoritesScreenProps {
   favoriteSongs: Song[];
@@ -20,17 +21,12 @@ export function FavoritesScreen({
 }: FavoritesScreenProps) {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div>
-        <button
-          type="button"
-          onClick={onExploreHome}
-          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#46594D] hover:text-[#113A22] dark:text-[#9EB3A6] dark:hover:text-[#EDE8DC] transition-colors"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>হোম পাতা</span>
-        </button>
+      <div className="space-y-3">
+        <div>
+          <BackButton onClick={onExploreHome} label="হোম পাতা" />
+        </div>
 
-        <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h1 className="font-bengali-serif text-3xl font-bold text-[#142219] dark:text-[#EDE8DC]">
             প্রিয় গানের তালিকা
           </h1>

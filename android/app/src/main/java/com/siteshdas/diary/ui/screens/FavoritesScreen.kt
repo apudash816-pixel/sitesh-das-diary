@@ -41,12 +41,7 @@ fun FavoritesScreen(
             TopAppBar(
                 title = { Text(text = "প্রিয় গানের তালিকা") },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "ফিরে যান"
-                        )
-                    }
+                    DiaryBackButton(onClick = onBack)
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background

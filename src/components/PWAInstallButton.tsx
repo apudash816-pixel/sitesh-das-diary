@@ -119,7 +119,7 @@ export function PWAInstallButton({
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
                   aria-label="বন্ধ করুন"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#54675B] hover:bg-[#FAF6EE] dark:text-[#9CB0A3] dark:hover:bg-[#1C2D24]"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#54675B] hover:bg-[#FAF6EE] dark:text-[#9CB0A3] dark:hover:bg-[#1C2D24]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -163,7 +163,7 @@ export function OfflineIndicator() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-18 md:bottom-5 left-4 z-40 inline-flex items-center gap-2 rounded-xl border border-[#8F5D1C]/30 bg-[#2C1E0B] px-3.5 py-2 text-xs font-medium text-[#FFF3CF] shadow-md"
+      className="fixed safe-floating-bottom left-3 right-3 sm:right-auto z-40 inline-flex max-w-fit items-center gap-2 rounded-xl border border-[#8F5D1C]/30 bg-[#2C1E0B] px-3.5 py-2 text-xs font-medium text-[#FFF3CF] shadow-md"
     >
       <WifiOff className="h-3.5 w-3.5 shrink-0" />
       <span>অফলাইন মোড — সংরক্ষিত সব গান উপলব্ধ</span>

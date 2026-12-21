@@ -3,7 +3,7 @@
 
 @theme {
   --font-serif: "Tiro Bangla", "Noto Serif Bengali", "SolaimanLipi", "Kalpurush", "Shonar Bangla", Georgia, serif;
-  --font-sans: "Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", "Vrinda", system-ui, -apple-system, sans-serif;
+  --font-sans: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
   --color-forest: #113A22;
   --color-forest-hover: #0B2918;
   --color-forest-soft: #EBF1EC;
@@ -17,34 +17,168 @@
 
 @layer base {
   html {
-    font-family: var(--font-sans);
-    scroll-behavior: smooth;
-    text-rendering: optimizeLegibility;
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
-    font-family: var(--font-sans);
+    font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
     line-height: 1.65;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+    background-color: #FAF6EE;
+    color: #142219;
   }
 
   .dark body {
     letter-spacing: 0.01em;
+    background-color: #0D1511;
+    color: #EDE8DC;
   }
 
   h1, h2, h3, .font-bengali-serif {
     font-family: var(--font-serif);
-    text-wrap: balance;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
     letter-spacing: 0.005em;
+  }
+
+  button,
+  a,
+  [role="button"],
+  [role="tab"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(17, 58, 34, 0.12);
   }
 }
 
 .lyrics-body {
-  font-family: var(--font-sans);
+  font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
   white-space: pre-line;
   word-break: keep-all;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
   letter-spacing: 0.008em;
+}
+
+/* Safe-area insets for Android notches, punch-hole cameras, and gesture bars */
+.safe-header {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  background-color: #FAF6EE;
+}
+
+.dark .safe-header {
+  background-color: #0D1511;
+}
+
+@supports ((-webkit-backdrop-filter: blur(8px)) or (backdrop-filter: blur(8px))) {
+  .safe-header {
+    background-color: rgba(250, 246, 238, 0.95);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .dark .safe-header {
+    background-color: rgba(13, 21, 17, 0.95);
+  }
+}
+
+.safe-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  background-color: #FAF6EE;
+}
+
+.dark .safe-bottom-nav {
+  background-color: #0D1511;
+}
+
+@supports ((-webkit-backdrop-filter: blur(8px)) or (backdrop-filter: blur(8px))) {
+  .safe-bottom-nav {
+    background-color: rgba(250, 246, 238, 0.96);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .dark .safe-bottom-nav {
+    background-color: rgba(13, 21, 17, 0.96);
+  }
+}
+
+.safe-main {
+  padding-left: calc(12px + env(safe-area-inset-left, 0px));
+  padding-right: calc(12px + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+}
+
+.safe-main-lyrics {
+  padding-left: calc(12px + env(safe-area-inset-left, 0px));
+  padding-right: calc(12px + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 640px) {
+  .safe-main,
+  .safe-main-lyrics {
+    padding-left: calc(24px + env(safe-area-inset-left, 0px));
+    padding-right: calc(24px + env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (min-width: 768px) {
+  .safe-main {
+    padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .safe-main-lyrics {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 1024px) {
+  .safe-main,
+  .safe-main-lyrics {
+    padding-left: calc(32px + env(safe-area-inset-left, 0px));
+    padding-right: calc(32px + env(safe-area-inset-right, 0px));
+  }
+}
+
+.safe-floating-bottom {
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .safe-floating-bottom {
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.scroll-touch::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

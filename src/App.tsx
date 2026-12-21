@@ -92,15 +92,15 @@ export default function App() {
   const searchResults = store.searchSongs(searchQuery);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF6EE] text-[#142219] dark:bg-[#0D1511] dark:text-[#EDE8DC] transition-colors duration-150">
-      {/* Top Navigation Bar — strict 3-zone contract on desktop, compact 56px bar on mobile */}
-      <header className="sticky top-0 z-30 border-b border-[#113A22]/10 bg-[#FAF6EE]/95 backdrop-blur-md dark:border-white/10 dark:bg-[#0D1511]/95">
-        <div className="mx-auto flex h-14 md:h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#FAF6EE] text-[#142219] dark:bg-[#0D1511] dark:text-[#EDE8DC] transition-colors duration-150">
+      {/* Top Navigation Bar — safe-area padded for notched & punch-hole Android displays */}
+      <header className="sticky top-0 z-30 safe-header border-b border-[#113A22]/10 dark:border-white/10">
+        <div className="mx-auto flex min-h-[56px] md:min-h-[64px] max-w-6xl items-center justify-between gap-2 sm:gap-6 px-3 sm:px-6 lg:px-8">
           {/* Zone 1: Single-element brand wordmark */}
           <button
             type="button"
             onClick={() => navigate({ name: 'home' })}
-            className="font-bengali-serif text-lg sm:text-xl font-bold tracking-tight text-[#113A22] dark:text-[#EDE8DC] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#113A22]"
+            className="min-h-[44px] max-w-[60vw] sm:max-w-none truncate inline-flex items-center font-bengali-serif text-lg sm:text-xl font-bold tracking-tight text-[#113A22] dark:text-[#EDE8DC] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#113A22]"
           >
             {store.database.appNameBn}
           </button>
@@ -113,7 +113,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate({ name: 'home' })}
-              className={`py-1 transition-colors whitespace-nowrap shrink-0 ${
+              className={`min-h-[44px] py-2 transition-colors whitespace-nowrap shrink-0 ${
                 activeNavKey === 'home'
                   ? 'text-[#113A22] font-semibold underline decoration-2 underline-offset-8 dark:text-[#A3D9B5]'
                   : 'text-[#4F6155] hover:text-[#113A22] dark:text-[#9CB0A3] dark:hover:text-[#EDE8DC]'
@@ -125,7 +125,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleSelectCategory(lastCategoryId)}
-              className={`py-1 transition-colors whitespace-nowrap shrink-0 ${
+              className={`min-h-[44px] py-2 transition-colors whitespace-nowrap shrink-0 ${
                 activeNavKey === 'category'
                   ? 'text-[#113A22] font-semibold underline decoration-2 underline-offset-8 dark:text-[#A3D9B5]'
                   : 'text-[#4F6155] hover:text-[#113A22] dark:text-[#9CB0A3] dark:hover:text-[#EDE8DC]'
@@ -137,7 +137,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate({ name: 'favorites' })}
-              className={`py-1 transition-colors whitespace-nowrap shrink-0 ${
+              className={`min-h-[44px] py-2 transition-colors whitespace-nowrap shrink-0 ${
                 activeNavKey === 'favorites'
                   ? 'text-[#113A22] font-semibold underline decoration-2 underline-offset-8 dark:text-[#A3D9B5]'
                   : 'text-[#4F6155] hover:text-[#113A22] dark:text-[#9CB0A3] dark:hover:text-[#EDE8DC]'
@@ -149,7 +149,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate({ name: 'settings' })}
-              className={`py-1 transition-colors whitespace-nowrap shrink-0 ${
+              className={`min-h-[44px] py-2 transition-colors whitespace-nowrap shrink-0 ${
                 activeNavKey === 'settings'
                   ? 'text-[#113A22] font-semibold underline decoration-2 underline-offset-8 dark:text-[#A3D9B5]'
                   : 'text-[#4F6155] hover:text-[#113A22] dark:text-[#9CB0A3] dark:hover:text-[#EDE8DC]'
@@ -192,10 +192,10 @@ export default function App() {
 
       {/* Main Content */}
       <main
-        className={`mx-auto w-full max-w-6xl flex-1 px-3 sm:px-6 lg:px-8 ${
+        className={`mx-auto w-full max-w-6xl min-w-0 flex-1 ${
           route.name === 'lyrics'
-            ? 'pt-3 pb-20 md:py-5'
-            : 'pt-6 pb-24 md:py-10'
+            ? 'pt-3 md:pt-5 safe-main-lyrics'
+            : 'pt-6 md:pt-10 safe-main'
         }`}
       >
         {route.name === 'home' && (
@@ -297,12 +297,12 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Mobile Bottom Thumb-Zone Navigation (60px height; combined mobile sticky = 116px < 15% cap) */}
+      {/* Mobile Bottom Thumb-Zone Navigation — safe-area padded for Android gesture bars */}
       <nav
         aria-label="মোবাইল নেভিগেশন"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-[60px] border-t border-[#113A22]/12 bg-[#FAF6EE]/95 backdrop-blur-md dark:border-white/10 dark:bg-[#0D1511]/95"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 safe-bottom-nav border-t border-[#113A22]/12 dark:border-white/10"
       >
-        <div className="grid h-full grid-cols-4 items-center">
+        <div className="grid h-[60px] grid-cols-4 items-center">
           <button
             type="button"
             onClick={() => navigate({ name: 'home' })}
@@ -369,7 +369,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 md:bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-[#113A22] px-4 py-2.5 text-sm font-medium text-[#FAF6EE] shadow-lg dark:bg-[#2F7D4F] dark:text-white whitespace-nowrap"
+          className="fixed safe-floating-bottom left-1/2 z-50 max-w-[calc(100vw-24px)] -translate-x-1/2 rounded-xl bg-[#113A22] px-4 py-2.5 text-center text-sm font-medium text-[#FAF6EE] shadow-lg dark:bg-[#2F7D4F] dark:text-white"
         >
           {toastMessage}
         </div>

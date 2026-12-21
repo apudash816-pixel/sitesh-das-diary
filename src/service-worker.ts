@@ -21,7 +21,7 @@ const INLINE_OFFLINE_HTML = `<!doctype html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#113A22" />
   <title>অফলাইন সংযোগ — সিতেশ দাশ ডায়েরি</title>
   <style>
@@ -30,8 +30,8 @@ const INLINE_OFFLINE_HTML = `<!doctype html>
       :root { --bg:#0D1511; --card:#14201A; --border:rgba(255,255,255,.12); --text:#EDE8DC; --muted:#A6B9AD; --accent:#2F7D4F; --accent-hover:#256740; --accent-text:#FFFFFF; --icon-bg:#1C2D24; --crimson:#F07D79; }
     }
     * { box-sizing:border-box; }
-    html,body { margin:0; padding:0; min-height:100%; background:var(--bg); color:var(--text); font-family:"Hind Siliguri","Noto Sans Bengali","SolaimanLipi",system-ui,sans-serif; }
-    main { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+    html,body { margin:0; padding:0; width:100%; max-width:100%; min-height:100%; overflow-x:hidden; background:#FAF6EE; background:var(--bg); color:#142219; color:var(--text); font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    main { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; padding-top:max(20px, env(safe-area-inset-top, 0px)); padding-bottom:max(20px, env(safe-area-inset-bottom, 0px)); padding-left:max(20px, env(safe-area-inset-left, 0px)); padding-right:max(20px, env(safe-area-inset-right, 0px)); }
     .card { width:100%; max-width:440px; background:var(--card); border:1px solid var(--border); border-radius:24px; padding:32px 24px; text-align:center; box-shadow:0 12px 32px rgba(17,58,34,.08); }
     .icon-wrap { width:64px; height:64px; margin:0 auto 18px; border-radius:18px; background:var(--icon-bg); color:var(--accent); display:flex; align-items:center; justify-content:center; }
     .eyebrow { margin:0 0 6px; font-size:13px; font-weight:600; color:var(--crimson); }

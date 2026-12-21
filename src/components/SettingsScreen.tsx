@@ -5,7 +5,6 @@ import {
   Minus,
   Plus,
   RotateCcw,
-  ArrowLeft,
   User,
   BookMarked,
   ShieldCheck,
@@ -21,6 +20,7 @@ import {
   toBengaliDigits,
 } from '../hooks/useDiaryStore';
 import { PWAInstallButton } from './PWAInstallButton';
+import { BackButton } from './BackButton';
 
 interface SettingsScreenProps {
   database: DiaryDatabase;
@@ -66,17 +66,12 @@ export function SettingsScreen({
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      <div>
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#46594D] hover:text-[#113A22] dark:text-[#9EB3A6] dark:hover:text-[#EDE8DC] transition-colors"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>হোম পাতা</span>
-        </button>
+      <div className="space-y-3">
+        <div>
+          <BackButton onClick={onBackHome} label="হোম পাতা" />
+        </div>
 
-        <h1 className="mt-2 font-bengali-serif text-3xl font-bold text-[#142219] dark:text-[#EDE8DC]">
+        <h1 className="font-bengali-serif text-3xl font-bold text-[#142219] dark:text-[#EDE8DC]">
           সেটিংস ও পরিচিতি
         </h1>
         <p className="mt-1 text-sm text-[#54675B] dark:text-[#9BB0A3]">
@@ -105,13 +100,13 @@ export function SettingsScreen({
           <div
             role="group"
             aria-label="থিম নির্বাচন"
-            className="inline-flex rounded-xl bg-[#FAF6EE] p-1 border border-[#113A22]/10 dark:bg-[#0D1511] dark:border-white/10 shrink-0"
+            className="inline-flex max-w-full flex-wrap rounded-xl bg-[#FAF6EE] p-1 border border-[#113A22]/10 dark:bg-[#0D1511] dark:border-white/10 shrink-0"
           >
             <button
               type="button"
               onClick={() => onChangeTheme('light')}
               aria-pressed={theme === 'light'}
-              className={`inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                 theme === 'light'
                   ? 'bg-[#113A22] text-[#FAF6EE]'
                   : 'text-[#4B5E52] hover:text-[#142219] dark:text-[#9BB0A3] dark:hover:text-[#EDE8DC]'
@@ -125,7 +120,7 @@ export function SettingsScreen({
               type="button"
               onClick={() => onChangeTheme('dark')}
               aria-pressed={theme === 'dark'}
-              className={`inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                 theme === 'dark'
                   ? 'bg-[#2F7D4F] text-white'
                   : 'text-[#4B5E52] hover:text-[#142219] dark:text-[#9BB0A3] dark:hover:text-[#EDE8DC]'
@@ -164,7 +159,7 @@ export function SettingsScreen({
                 key={preset.size}
                 type="button"
                 onClick={() => onChangeFontSize(preset.size)}
-                className={`min-h-[42px] rounded-xl px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`min-h-[44px] rounded-xl px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-[#113A22] text-[#FAF6EE] dark:bg-[#2F7D4F] dark:text-white'
                     : 'bg-[#FAF6EE] text-[#3F5146] hover:bg-[#EBF1EC] dark:bg-[#1C2D24] dark:text-[#C4D3CA] dark:hover:bg-[#23382D]'
@@ -363,7 +358,7 @@ export function SettingsScreen({
             <button
               type="button"
               onClick={handleCopyPhone}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#113A22]/18 bg-[#FAF6EE] px-4 py-2 text-sm font-medium text-[#113A22] transition-colors hover:bg-[#EBF1EC] dark:border-white/15 dark:bg-[#1C2D24] dark:text-[#EDE8DC] dark:hover:bg-[#23382D] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[44px] max-w-full items-center gap-2 rounded-xl border border-[#113A22]/18 bg-[#FAF6EE] px-4 py-2.5 text-left text-sm font-medium text-[#113A22] transition-colors hover:bg-[#EBF1EC] dark:border-white/15 dark:bg-[#1C2D24] dark:text-[#EDE8DC] dark:hover:bg-[#23382D]"
             >
               {copiedPhone ? (
                 <Check className="h-4 w-4 text-[#113A22] dark:text-[#6EE09B]" />

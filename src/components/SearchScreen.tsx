@@ -1,8 +1,9 @@
 import { useRef, useEffect } from 'react';
-import { Search, X, ArrowLeft } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import type { CategoryId, Song, SongCategory } from '../types/diary';
 import { toBengaliDigits } from '../hooks/useDiaryStore';
 import { SongCard } from './SongCard';
+import { BackButton } from './BackButton';
 
 interface SearchScreenProps {
   query: string;
@@ -47,17 +48,12 @@ export function SearchScreen({
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div>
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#46594D] hover:text-[#113A22] dark:text-[#9EB3A6] dark:hover:text-[#EDE8DC] transition-colors"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>হোম পাতা</span>
-        </button>
+      <div className="space-y-3">
+        <div>
+          <BackButton onClick={onBackHome} label="হোম পাতা" />
+        </div>
 
-        <h1 className="mt-2 font-bengali-serif text-3xl font-bold text-[#142219] dark:text-[#EDE8DC]">
+        <h1 className="font-bengali-serif text-3xl font-bold text-[#142219] dark:text-[#EDE8DC]">
           গান অনুসন্ধান
         </h1>
         <p className="mt-1 text-sm text-[#54675B] dark:text-[#9BB0A3]">
@@ -107,7 +103,7 @@ export function SearchScreen({
                 key={term}
                 type="button"
                 onClick={() => onQueryChange(term)}
-                className="min-h-[40px] rounded-xl bg-[#FAF6EE] px-4 py-2 text-sm font-medium text-[#113A22] transition-colors hover:bg-[#EBF1EC] dark:bg-[#1C2D24] dark:text-[#C5D6CC] dark:hover:bg-[#23382D] whitespace-nowrap shrink-0"
+                className="min-h-[44px] rounded-xl bg-[#FAF6EE] px-4 py-2 text-sm font-medium text-[#113A22] transition-colors hover:bg-[#EBF1EC] dark:bg-[#1C2D24] dark:text-[#C5D6CC] dark:hover:bg-[#23382D] whitespace-nowrap shrink-0"
               >
                 {term}
               </button>

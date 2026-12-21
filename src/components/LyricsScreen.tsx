@@ -1,6 +1,5 @@
 import { useState, useMemo } from 'react';
 import {
-  ArrowLeft,
   Heart,
   Copy,
   Check,
@@ -20,6 +19,7 @@ import {
   MIN_LYRICS_FONT_SIZE,
   toBengaliDigits,
 } from '../hooks/useDiaryStore';
+import { BackButton } from './BackButton';
 
 interface LyricsScreenProps {
   song: Song | null;
@@ -120,14 +120,9 @@ export function LyricsScreen({
         <p className="mt-2 text-sm text-[#54675B] dark:text-[#9BB0A3]">
           নির্বাচিত গানটির তথ্য স্থানীয় ডেটাবেসে পাওয়া যায়নি।
         </p>
-        <button
-          type="button"
-          onClick={onBack}
-          className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#113A22] px-5 py-2.5 text-sm font-medium text-[#FAF6EE] hover:bg-[#0B2918] dark:bg-[#2F7D4F] dark:hover:bg-[#256740]"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>ফিরে যান</span>
-        </button>
+        <div className="mt-6 flex justify-center">
+          <BackButton onClick={onBack} label="ফিরে যান" />
+        </div>
       </div>
     );
   }
@@ -189,17 +184,13 @@ export function LyricsScreen({
   return (
     <article className="mx-auto max-w-3xl space-y-3">
       {/* Single Compact Combined Control Strip (Back + Font + Align + Copy + Share + Favorite) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#113A22]/12 bg-white/95 px-2.5 py-1.5 backdrop-blur-sm dark:border-white/10 dark:bg-[#14201A]/95">
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#113A22]/12 bg-white px-2.5 py-2 dark:border-white/10 dark:bg-[#14201A]">
+        <div className="flex flex-wrap items-center gap-1">
+          <BackButton
             onClick={onBack}
-            aria-label="ফিরে যান"
-            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-2.5 text-xs sm:text-sm font-medium text-[#34473B] hover:bg-[#FAF6EE] hover:text-[#113A22] dark:text-[#A9BDB1] dark:hover:bg-[#1C2D24] dark:hover:text-[#EDE8DC] transition-colors whitespace-nowrap shrink-0"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span className="hidden sm:inline">ফিরে যান</span>
-          </button>
+            label="ফিরে যান"
+            responsiveIconOnly={true}
+          />
 
           <span
             aria-hidden="true"
@@ -211,12 +202,12 @@ export function LyricsScreen({
             onClick={() => onChangeFontSize(fontSize - 1)}
             disabled={fontSize <= MIN_LYRICS_FONT_SIZE}
             aria-label="ফন্ট ছোট করুন"
-            className="flex min-h-[42px] min-w-[40px] items-center justify-center rounded-xl text-[#142219] transition-colors hover:bg-[#FAF6EE] disabled:opacity-35 dark:text-[#EDE8DC] dark:hover:bg-[#1C2D24]"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#142219] transition-colors hover:bg-[#FAF6EE] disabled:opacity-35 dark:text-[#EDE8DC] dark:hover:bg-[#1C2D24]"
           >
             <Minus className="h-4 w-4" />
           </button>
 
-          <span className="min-w-[38px] text-center text-xs font-semibold tabular-nums text-[#2E4035] dark:text-[#C5D2C9]">
+          <span className="min-w-[30px] text-center text-xs font-semibold tabular-nums text-[#2E4035] dark:text-[#C5D2C9]">
             {toBengaliDigits(fontSize)}
           </span>
 
@@ -225,7 +216,7 @@ export function LyricsScreen({
             onClick={() => onChangeFontSize(fontSize + 1)}
             disabled={fontSize >= MAX_LYRICS_FONT_SIZE}
             aria-label="ফন্ট বড় করুন"
-            className="flex min-h-[42px] min-w-[40px] items-center justify-center rounded-xl text-[#142219] transition-colors hover:bg-[#FAF6EE] disabled:opacity-35 dark:text-[#EDE8DC] dark:hover:bg-[#1C2D24]"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#142219] transition-colors hover:bg-[#FAF6EE] disabled:opacity-35 dark:text-[#EDE8DC] dark:hover:bg-[#1C2D24]"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -236,7 +227,7 @@ export function LyricsScreen({
               onClick={() => onChangeFontSize(DEFAULT_LYRICS_FONT_SIZE)}
               aria-label="সাধারণ ফন্ট আকার"
               title="সাধারণ আকার"
-              className="flex min-h-[42px] min-w-[40px] items-center justify-center rounded-xl text-[#596D60] hover:bg-[#FAF6EE] hover:text-[#113A22] dark:text-[#96ABA0] dark:hover:bg-[#1C2D24]"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#596D60] hover:bg-[#FAF6EE] hover:text-[#113A22] dark:text-[#96ABA0] dark:hover:bg-[#1C2D24]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -247,7 +238,7 @@ export function LyricsScreen({
             onClick={() => setIsCentered((prev) => !prev)}
             aria-label={isCentered ? 'বাম দিক থেকে সাজান' : 'সেন্টারে সাজান'}
             title={isCentered ? 'বাম বিন্যাস' : 'সেন্টার বিন্যাস'}
-            className="flex min-h-[42px] min-w-[40px] items-center justify-center rounded-xl text-[#4D6154] hover:bg-[#FAF6EE] hover:text-[#113A22] dark:text-[#96ABA0] dark:hover:bg-[#1C2D24]"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#4D6154] hover:bg-[#FAF6EE] hover:text-[#113A22] dark:text-[#96ABA0] dark:hover:bg-[#1C2D24]"
           >
             {isCentered ? (
               <AlignCenter className="h-4 w-4" />
@@ -262,21 +253,21 @@ export function LyricsScreen({
             type="button"
             onClick={handleCopy}
             aria-label="গীতিকথা কপি করুন"
-            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#113A22]/12 bg-[#FAF6EE] px-3 py-1.5 text-xs sm:text-sm font-medium text-[#142219] transition-colors hover:bg-[#EBF1EC] dark:border-white/10 dark:bg-[#1C2D24] dark:text-[#EDE8DC] dark:hover:bg-[#23382D] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#113A22]/12 bg-[#FAF6EE] px-3 py-1.5 text-xs sm:text-sm font-medium text-[#142219] transition-colors hover:bg-[#EBF1EC] dark:border-white/10 dark:bg-[#1C2D24] dark:text-[#EDE8DC] dark:hover:bg-[#23382D] whitespace-nowrap shrink-0"
           >
             {copied ? (
               <Check className="h-4 w-4 text-[#113A22] dark:text-[#6EE09B]" />
             ) : (
               <Copy className="h-4 w-4" />
             )}
-            <span className="hidden xs:inline sm:inline">{copied ? 'কপি হয়েছে' : 'কপি'}</span>
+            <span className="hidden sm:inline">{copied ? 'কপি হয়েছে' : 'কপি'}</span>
           </button>
 
           <button
             type="button"
             onClick={handleShare}
             aria-label="গীতিকথা শেয়ার করুন"
-            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#113A22]/12 bg-[#FAF6EE] px-3 py-1.5 text-xs sm:text-sm font-medium text-[#142219] transition-colors hover:bg-[#EBF1EC] dark:border-white/10 dark:bg-[#1C2D24] dark:text-[#EDE8DC] dark:hover:bg-[#23382D] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#113A22]/12 bg-[#FAF6EE] px-3 py-1.5 text-xs sm:text-sm font-medium text-[#142219] transition-colors hover:bg-[#EBF1EC] dark:border-white/10 dark:bg-[#1C2D24] dark:text-[#EDE8DC] dark:hover:bg-[#23382D] whitespace-nowrap shrink-0"
           >
             <Share2 className="h-4 w-4" />
             <span className="hidden sm:inline">শেয়ার</span>
@@ -287,7 +278,7 @@ export function LyricsScreen({
             onClick={() => onToggleFavorite(song.id)}
             aria-pressed={isFavorite}
             aria-label={isFavorite ? 'প্রিয় তালিকা থেকে সরান' : 'প্রিয় তালিকায় সংরক্ষণ করুন'}
-            className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
               isFavorite
                 ? 'bg-[#A81B18] text-white hover:bg-[#8C1512]'
                 : 'border border-[#113A22]/12 bg-[#FAF6EE] text-[#142219] hover:bg-[#EBF1EC] dark:border-white/10 dark:bg-[#1C2D24] dark:text-[#EDE8DC] dark:hover:bg-[#23382D]'

@@ -2,7 +2,7 @@
 <html lang="bn">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#113A22" />
     <title>অফলাইন সংযোগ — সিতেশ দাশ ডায়েরি</title>
     <style>
@@ -42,10 +42,17 @@
       body {
         margin: 0;
         padding: 0;
+        width: 100%;
+        max-width: 100%;
         min-height: 100%;
+        overflow-x: hidden;
+        background: #faf6ee;
         background: var(--bg);
+        color: #142219;
         color: var(--text);
-        font-family: "Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", "Vrinda", system-ui, -apple-system, sans-serif;
+        font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
         -webkit-font-smoothing: antialiased;
       }
 
@@ -54,7 +61,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 20px;
+        padding: max(20px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
       }
 
       .card {
