@@ -74,3 +74,12 @@ export type ScreenRoute =
   | { name: 'search' }
   | { name: 'favorites' }
   | { name: 'settings' };
+
+export interface DiaryHistoryState {
+  __siteshDiary: true;
+  depth: number;
+  route: ScreenRoute;
+  lastCategoryId: CategoryId;
+  modal?: 'ios-install' | null;
+}
+

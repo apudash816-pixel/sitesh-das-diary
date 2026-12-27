@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { Download, Share, WifiOff, X } from 'lucide-react';
 import { useOnlineStatus, usePWAInstall } from '../hooks/usePWAInstall';
+import type { DiaryHistoryState } from '../types/diary';
 
 interface PWAInstallButtonProps {
   variant?: 'header' | 'card';
@@ -13,6 +14,60 @@ export function PWAInstallButton({
 }: PWAInstallButtonProps) {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
+  const pushedModalRef = useRef(false);
+
+  const openIOSGuide = useCallback(() => {
+    if (showIOSGuide) return;
+    const current = window.history.state as Partial<DiaryHistoryState> | null;
+    const nextDepth = typeof current?.depth === 'number' ? current.depth + 1 : 1;
+    window.history.pushState(
+      {
+        ...(current && typeof current === 'object' ? current : {}),
+        __siteshDiary: true,
+        depth: nextDepth,
+        route: current?.route ?? { name: 'home' },
+        lastCategoryId: current?.lastCategoryId ?? 'lokenath',
+        modal: 'ios-install',
+      } satisfies DiaryHistoryState,
+      ''
+    );
+    pushedModalRef.current = true;
+    setShowIOSGuide(true);
+  }, [showIOSGuide]);
+
+  const closeIOSGuide = useCallback(() => {
+    if (pushedModalRef.current) {
+      pushedModalRef.current = false;
+      window.history.back();
+      return;
+    }
+    setShowIOSGuide(false);
+  }, []);
+
+  useEffect(() => {
+    if (!showIOSGuide) return;
+
+    const handlePopState = (event: PopStateEvent) => {
+      const state = event.state as Partial<DiaryHistoryState> | null;
+      if (state?.modal !== 'ios-install') {
+        pushedModalRef.current = false;
+        setShowIOSGuide(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeIOSGuide();
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [showIOSGuide, closeIOSGuide]);
 
   if (isInstalled) {
     return null;
@@ -80,7 +135,7 @@ export function PWAInstallButton({
               </div>
               <button
                 type="button"
-                onClick={() => setShowIOSGuide(true)}
+                onClick={openIOSGuide}
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#113A22] px-5 py-2.5 text-sm font-medium text-[#FAF6EE] transition-colors hover:bg-[#0B2918] dark:bg-[#2F7D4F] dark:text-white dark:hover:bg-[#256740] whitespace-nowrap shrink-0"
               >
                 <Share className="h-4 w-4" />
@@ -91,7 +146,7 @@ export function PWAInstallButton({
         ) : (
           <button
             type="button"
-            onClick={() => setShowIOSGuide(true)}
+            onClick={openIOSGuide}
             aria-label="আইফোনে ইনস্টল করুন"
             className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#113A22]/20 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-[#113A22] transition-colors hover:bg-[#EBF1EC] dark:border-white/15 dark:bg-[#1C2D24] dark:text-[#EDE8DC] dark:hover:bg-[#23382D] whitespace-nowrap shrink-0"
           >
@@ -105,6 +160,11 @@ export function PWAInstallButton({
             role="dialog"
             aria-modal="true"
             aria-labelledby="ios-install-title"
+            onClick={(event) => {
+              if (event.target === event.currentTarget) {
+                closeIOSGuide();
+              }
+            }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
           >
             <div className="w-full max-w-sm rounded-2xl border border-[#113A22]/15 bg-white p-6 shadow-xl dark:border-white/10 dark:bg-[#14201A]">
@@ -117,7 +177,7 @@ export function PWAInstallButton({
                 </h3>
                 <button
                   type="button"
-                  onClick={() => setShowIOSGuide(false)}
+                  onClick={closeIOSGuide}
                   aria-label="বন্ধ করুন"
                   className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#54675B] hover:bg-[#FAF6EE] dark:text-[#9CB0A3] dark:hover:bg-[#1C2D24]"
                 >
@@ -137,7 +197,7 @@ export function PWAInstallButton({
               </ol>
               <button
                 type="button"
-                onClick={() => setShowIOSGuide(false)}
+                onClick={closeIOSGuide}
                 className="mt-5 w-full min-h-[44px] rounded-xl bg-[#113A22] py-2.5 text-sm font-medium text-[#FAF6EE] transition-colors hover:bg-[#0B2918] dark:bg-[#2F7D4F] dark:text-white dark:hover:bg-[#256740]"
               >
                 বুঝেছি
