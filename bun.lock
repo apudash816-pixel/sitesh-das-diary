@@ -5,6 +5,8 @@
     "": {
       "name": "react-example",
       "dependencies": {
+        "@capacitor/app": "^9.0.3",
+        "@capacitor/core": "^9.2.1",
         "@google/genai": "^2.4.0",
         "@tailwindcss/vite": "^4.3.3",
         "@vitejs/plugin-react": "^6.1.1",
@@ -214,6 +216,10 @@
     "@babel/traverse": ["@babel/traverse@7.29.18", "", { "dependencies": { "@babel/code-frame": "^7.29.17", "@babel/generator": "^7.29.17", "@babel/helper-globals": "^7.29.17", "@babel/parser": "^7.29.18", "@babel/template": "^7.29.17", "@babel/types": "^7.29.18", "debug": "^4.3.1" } }, "sha512-4d9bEGBJqWmJAih7+fkSQQIzcnmzhXhk4Y7s3iBNj+EMBN/IkmX//3wa0HG0hH4vzf0oJfbqg0FWCmVn7rTFAQ=="],
 
     "@babel/types": ["@babel/types@7.29.18", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.17", "@babel/helper-validator-identifier": "^7.29.17" } }, "sha512-mE7CnaDw8d6YZeACu9N6OVAI/XJ0G4QmWGBfQ0jC+1UOvZheAwPeygLhDZ1sCce9lR4q/NuCfa4r6Jqs86Mgcg=="],
+
+    "@capacitor/app": ["@capacitor/app@9.0.3", "", { "peerDependencies": { "@capacitor/core": ">=9.0.0" } }, "sha512-Ln9rf8k3gjJFNeSy7jReeytLGnZFM6OGvnl5Vh2UMV6o9pg/8ypHz6/yO5Mo6gfFpAZNhpgT5V+d0YthzJLW8w=="],
+
+    "@capacitor/core": ["@capacitor/core@9.2.1", "", { "dependencies": { "tslib": "^2.1.0" } }, "sha512-yckk7ImcP0zO3Ic9bK1SMx32YN8l86Hkfd69a5jBYtwPjfjjsEWrk37vukJLw/15jrUyKkbSvEZ5IHxbXPO8+w=="],
 
     "@esbuild/aix-ppc64": ["@esbuild/aix-ppc64@0.25.12", "", { "os": "aix", "cpu": "ppc64" }, "sha512-Hhmwd6CInZ3dwpuGTF8fJG6yoWmsToE+vYgD4nytZVxcu1ulHpUQRAB1UJ8+N1Am3Mz4+xOByoQoSZf4D+CpkA=="],
 

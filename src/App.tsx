@@ -4,6 +4,8 @@
  */
 
 import { useState, useCallback, useEffect, useRef } from 'react';
+import { App as CapacitorApp } from '@capacitor/app';
+import { Capacitor } from '@capacitor/core';
 import { Home, Search, Heart, Settings } from 'lucide-react';
 import type { CategoryId, DiaryHistoryState, ScreenRoute } from './types/diary';
 import { useDiaryStore, toBengaliDigits } from './hooks/useDiaryStore';
@@ -209,6 +211,56 @@ export default function App() {
     },
     [navigate]
   );
+
+  // Handle native Android hardware Back button via Capacitor without disrupting browser popstate
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+
+    let disposed = false;
+    let listenerHandle: { remove: () => Promise<void> } | null = null;
+
+    CapacitorApp.addListener('backButton', ({ canGoBack }) => {
+      const currentState = window.history.state as Partial<DiaryHistoryState> | null;
+      const isModalOpen =
+        Boolean(currentState?.modal) ||
+        document.querySelector('[role="dialog"][aria-modal="true"]') !== null;
+
+      if (isModalOpen) {
+        if (historyDepthRef.current > 0 || canGoBack) {
+          window.history.back();
+        }
+        return;
+      }
+
+      if (currentRouteRef.current.name !== 'home' || historyDepthRef.current > 0) {
+        if (historyDepthRef.current > 0 || canGoBack) {
+          window.history.back();
+        } else {
+          navigate(HOME_ROUTE, { replace: true });
+        }
+        return;
+      }
+
+      CapacitorApp.exitApp();
+    })
+      .then((handle) => {
+        if (disposed) {
+          void handle.remove();
+        } else {
+          listenerHandle = handle;
+        }
+      })
+      .catch(() => {
+        // Ignore listener registration errors outside native Capacitor runtimes
+      });
+
+    return () => {
+      disposed = true;
+      if (listenerHandle) {
+        void listenerHandle.remove();
+      }
+    };
+  }, [navigate]);
 
   const goHome = useCallback(() => {
     if (areRoutesEqual(currentRouteRef.current, HOME_ROUTE)) {
