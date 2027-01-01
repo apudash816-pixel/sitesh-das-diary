@@ -20,6 +20,7 @@ import {
   toBengaliDigits,
 } from '../hooks/useDiaryStore';
 import { BackButton } from './BackButton';
+import { APP_DOWNLOAD_URL, copyTextSafe, shareContent } from '../utils/share';
 
 interface LyricsScreenProps {
   song: Song | null;
@@ -32,32 +33,6 @@ interface LyricsScreenProps {
   onSelectSong: (songId: string) => void;
   onBack: () => void;
   onNotify: (message: string) => void;
-}
-
-async function copyTextSafe(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    // Fallback below
-  }
-
-  try {
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.focus();
-    textarea.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(textarea);
-    return ok;
-  } catch {
-    return false;
-  }
 }
 
 function CornerFlourish({ className }: { className: string }) {
@@ -134,7 +109,7 @@ export function LyricsScreen({
       ? siblingSongs[currentIndex + 1]
       : null;
 
-  const formattedShareText = [
+  const formattedCopyText = [
     song.titleBn,
     `গীতিকার: ${song.lyricistNameBn}`,
     category ? `বিভাগ: ${category.nameBn}` : '',
@@ -146,8 +121,14 @@ export function LyricsScreen({
     .filter((line, idx, arr) => !(line === '' && arr[idx - 1] === ''))
     .join('\n');
 
+  const formattedShareText = [
+    formattedCopyText,
+    '',
+    'অ্যাপ ডাউনলোড করুন:',
+  ].join('\n');
+
   const handleCopy = async () => {
-    const ok = await copyTextSafe(formattedShareText);
+    const ok = await copyTextSafe(formattedCopyText);
     if (ok) {
       setCopied(true);
       onNotify('গীতিকথা কপি করা হয়েছে');
@@ -158,26 +139,19 @@ export function LyricsScreen({
   };
 
   const handleShare = async () => {
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-      try {
-        await navigator.share({
-          title: `${song.titleBn} — ${song.lyricistNameBn}`,
-          text: formattedShareText,
-        });
-        onNotify('গীতিকথা শেয়ার করা হয়েছে');
-        return;
-      } catch (err) {
-        if (err instanceof Error && err.name === 'AbortError') {
-          return;
-        }
-      }
-    }
+    const result = await shareContent({
+      title: `${song.titleBn} — ${song.lyricistNameBn}`,
+      text: formattedShareText,
+      url: APP_DOWNLOAD_URL,
+      dialogTitle: 'গান শেয়ার করুন',
+    });
 
-    const ok = await copyTextSafe(formattedShareText);
-    if (ok) {
-      onNotify('শেয়ারের জন্য গীতিকথা ক্লিপবোর্ডে কপি করা হয়েছে');
-    } else {
-      onNotify('এই ব্রাউজারে শেয়ার সুবিধা উপলব্ধ নয়');
+    if (result === 'shared') {
+      onNotify('গীতিকথা শেয়ার করা হয়েছে');
+    } else if (result === 'copied') {
+      onNotify('শেয়ারের জন্য গীতিকথা ও অ্যাপ লিংক ক্লিপবোর্ডে কপি হয়েছে');
+    } else if (result === 'failed') {
+      onNotify('এই ডিভাইসে শেয়ার সুবিধা উপলব্ধ নয়');
     }
   };
 

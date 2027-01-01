@@ -4,10 +4,12 @@ import {
   Heart,
   ArrowRight,
   User,
+  Share2,
 } from 'lucide-react';
 import type { CategoryId, LyricistProfile, SongCategory } from '../types/diary';
 import { toBengaliDigits } from '../hooks/useDiaryStore';
 import { CategoryArtwork } from './CategoryArtwork';
+import { shareApp } from '../utils/share';
 
 interface HomeScreenProps {
   lyricist: LyricistProfile;
@@ -19,6 +21,7 @@ interface HomeScreenProps {
   onOpenSearch: () => void;
   onOpenFavorites: () => void;
   onOpenSettings: () => void;
+  onNotify?: (message: string) => void;
 }
 
 export function HomeScreen({
@@ -31,8 +34,20 @@ export function HomeScreen({
   onOpenSearch,
   onOpenFavorites,
   onOpenSettings,
+  onNotify,
 }: HomeScreenProps) {
   const [portraitFailed, setPortraitFailed] = useState(false);
+
+  const handleShareApp = async () => {
+    const result = await shareApp();
+    if (result === 'shared') {
+      onNotify?.('অ্যাপের ডাউনলোড লিংক শেয়ার করা হয়েছে');
+    } else if (result === 'copied') {
+      onNotify?.('অ্যাপের ডাউনলোড লিংক ক্লিপবোর্ডে কপি হয়েছে');
+    } else if (result === 'failed') {
+      onNotify?.('এই ডিভাইসে শেয়ার সুবিধা উপলব্ধ নয়');
+    }
+  };
 
   return (
     <div className="space-y-10 sm:space-y-12">
@@ -194,6 +209,21 @@ export function HomeScreen({
             );
           })}
         </div>
+      </section>
+
+      {/* Home Footer Share CTA */}
+      <section className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-[#113A22]/12 bg-white px-6 py-6 text-center dark:border-white/10 dark:bg-[#14201A]">
+        <p className="text-sm text-[#425348] dark:text-[#BAC8BF]">
+          বন্ধু ও স্বজনদের সাথে সিতেশ দাশের {toBengaliDigits(totalSongCount)}টি গানের অফলাইন সংকলনটি ভাগ করে নিন
+        </p>
+        <button
+          type="button"
+          onClick={handleShareApp}
+          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border-[1.5px] border-[#1a3c2f] bg-[#FAF6EE] px-6 py-2.5 text-sm font-semibold text-[#1a3c2f] shadow-sm transition-all duration-150 hover:bg-[#EBF1EC] active:scale-95 active:bg-[#1a3c2f] active:text-[#FAF6EE] dark:border-[#8CE0AA]/60 dark:bg-[#1A2B22] dark:text-[#D3EFE0] dark:hover:bg-[#23382D] dark:active:bg-[#2F7D4F] dark:active:text-white"
+        >
+          <Share2 className="h-4 w-4 shrink-0" />
+          <span>অ্যাপ শেয়ার করুন</span>
+        </button>
       </section>
     </div>
   );

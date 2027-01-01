@@ -11,6 +11,7 @@ import {
   Phone,
   Copy,
   Check,
+  Share2,
 } from 'lucide-react';
 import type { DiaryDatabase, ThemeMode } from '../types/diary';
 import {
@@ -21,6 +22,7 @@ import {
 } from '../hooks/useDiaryStore';
 import { PWAInstallButton } from './PWAInstallButton';
 import { BackButton } from './BackButton';
+import { shareApp } from '../utils/share';
 
 interface SettingsScreenProps {
   database: DiaryDatabase;
@@ -61,6 +63,17 @@ export function SettingsScreen({
       window.setTimeout(() => setCopiedPhone(false), 2000);
     } catch {
       onNotify?.(`হোয়াটসঅ্যাপ নাম্বার: ${contact.whatsappDisplayBn}`);
+    }
+  };
+
+  const handleShareApp = async () => {
+    const result = await shareApp();
+    if (result === 'shared') {
+      onNotify?.('অ্যাপের ডাউনলোড লিংক শেয়ার করা হয়েছে');
+    } else if (result === 'copied') {
+      onNotify?.('অ্যাপের ডাউনলোড লিংক ক্লিপবোর্ডে কপি হয়েছে');
+    } else if (result === 'failed') {
+      onNotify?.('এই ডিভাইসে শেয়ার সুবিধা উপলব্ধ নয়');
     }
   };
 
@@ -400,6 +413,17 @@ export function SettingsScreen({
           <p className="leading-relaxed">
             গোপনীয়তা ও অফলাইন নিশ্চয়তা: এই অ্যাপটি কোনো অপ্রয়োজনীয় ইন্টারনেট অনুমতি ব্যবহার করে না। সমস্ত গানের বিভাগ, গীতিকথা এবং প্রিয় তালিকা সম্পূর্ণ স্থানীয় ডেটাবেসে সংরক্ষিত থাকে।
           </p>
+        </div>
+
+        <div className="pt-2">
+          <button
+            type="button"
+            onClick={handleShareApp}
+            className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border-[1.5px] border-[#1a3c2f] bg-[#FAF6EE] px-6 py-2.5 text-sm font-semibold text-[#1a3c2f] shadow-sm transition-all duration-150 hover:bg-[#EBF1EC] active:scale-95 active:bg-[#1a3c2f] active:text-[#FAF6EE] dark:border-[#8CE0AA]/60 dark:bg-[#1A2B22] dark:text-[#D3EFE0] dark:hover:bg-[#23382D] dark:active:bg-[#2F7D4F] dark:active:text-white"
+          >
+            <Share2 className="h-4 w-4 shrink-0" />
+            <span>অ্যাপ শেয়ার করুন</span>
+          </button>
         </div>
       </section>
     </div>

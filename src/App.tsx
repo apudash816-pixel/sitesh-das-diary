@@ -448,6 +448,7 @@ export default function App() {
             onOpenSearch={() => navigate({ name: 'search' })}
             onOpenFavorites={() => navigate({ name: 'favorites' })}
             onOpenSettings={() => navigate({ name: 'settings' })}
+            onNotify={showToast}
           />
         )}
 
